@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="tuki. 소개 — 프로필과 페이지 제작자 픽">
+<meta name="theme-color" content="#02040d">
+<link rel="icon" href="data:,">
+<title>소개 | tuki.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="nav" aria-label="주 메뉴">
+  <a class="logo" href="index.html">tuki.</a>
+  <ul>
+    <li><a href="index.html">메인</a></li>
+    <li><a href="profile.html" class="active" aria-current="page">소개</a></li>
+    <li><a href="activity.html">활동</a></li>
+    <li><a href="guestbook.html">방명록</a></li>
+  </ul>
+</nav></header>
+<main>
+  <h1 class="page-title">소개</h1>
+
+  <h2>프로필</h2>
+  <section class="profile">
+    <div class="ph"><img src="images/profile.png" alt="tuki. 프로필 사진" onerror="this.remove()" decoding="async">프로필 사진 자리<br>(images/profile.png)</div>
+    <dl class="info">
+      <dt>이름</dt><dd>tuki.</dd>
+      <dt>국적</dt><dd>일본 - 간사이</dd>
+      <dt>데뷔</dt><dd>23. 09. 13. 晩餐歌(만찬가)</dd>
+      <dt>소속사</dt><dd>1인 소속사 - 月面着陸計画(월면착륙계획)</dd>
+      <dt>레이블</dt><dd>SME 레코드</dd>
+      <dt>팬덤</dt><dd>月人 (츠킨츄)</dd>
+      <dt>링크</dt><dd class="sns">
+        <a href="https://www.youtube.com/@tuki.music_official" target="_blank" rel="noopener" title="유튜브" aria-label="유튜브"><img src="images/youtube.svg" alt="" width="24" height="24" data-try="youtube" data-emoji="▶️"></a>
+        <a href="https://www.instagram.com/tuki.music.official" target="_blank" rel="noopener" title="인스타그램" aria-label="인스타그램"><img src="images/instargram.svg" alt="" width="24" height="24" data-try="instargram,instagram,insta" data-emoji="📷"></a>
+        <a href="https://x.com/tuki_music_" target="_blank" rel="noopener" title="X" aria-label="X"><img src="images/x.svg" alt="" width="24" height="24" data-try="x" data-emoji="✖️"></a>
+        <a href="https://www.tiktok.com/@tuki.music" target="_blank" rel="noopener" title="틱톡" aria-label="틱톡"><img src="images/tictok.svg" alt="" width="24" height="24" data-try="tictok,tictoc,tiktok,tiktoc,ticktok" data-emoji="🎵"></a>
+      </dd>
+    </dl>
+  </section>
+
+  <h2>페이지 제작자 픽</h2>
+  <!-- 곡 카드: images 폴더의 png(곡 이름.png)가 있으면 자동으로 표시됨 -->
+  <section class="albums">
+    <div class="album" tabindex="0">
+      <div class="ph"><img src="images/만찬가.png" alt="만찬가 커버" loading="lazy" onerror="this.remove()" decoding="async">만찬가 커버<br>(images/만찬가.png)</div>
+      <span class="name">만찬가</span>
+      <div class="tracks">
+        <h3>晩餐歌</h3>
+        <p>만찬가</p>
+        <p>23. 09. 13.</p>
+        <p><a href="song.html?id=bansanka">곡 정보 →</a></p>
+      </div>
+    </div>
+    <div class="album" tabindex="0">
+      <div class="ph"><img src="images/순연애의잉곳.png" alt="순연애의 잉곳 커버" loading="lazy" onerror="this.remove()" decoding="async">순연애의 잉곳 커버<br>(images/순연애의잉곳.png)</div>
+      <span class="name">순연애의 잉곳</span>
+      <div class="tracks">
+        <h3>純恋愛のインゴット</h3>
+        <p>순연애의 잉곳</p>
+        <p>25. 01. 08.</p>
+        <p><a href="song.html?id=junrenai">곡 정보 →</a></p>
+      </div>
+    </div>
+    <div class="album" tabindex="0">
+      <div class="ph"><img src="images/「15」.png" alt="월면착륙계획 커버" loading="lazy" onerror="this.remove()" decoding="async">월면착륙계획 커버<br>(images/「15」.png)</div>
+      <span class="name">월면착륙계획</span>
+      <div class="tracks">
+        <h3>月面着陸計画</h3>
+        <p>월면착륙계획</p>
+        <p>25. 01. 08.</p>
+        <p><a href="song.html?id=getsumen">곡 정보 →</a></p>
+      </div>
+    </div>
+    <div class="album" tabindex="0">
+      <div class="ph"><img src="images/버블.png" alt="버블 커버" loading="lazy" onerror="this.remove()" decoding="async">버블 커버<br>(images/버블.png)</div>
+      <span class="name">버블</span>
+      <div class="tracks">
+        <h3>バブル</h3>
+        <p>버블</p>
+        <p>26. 08. 23.</p>
+        <p><a href="song.html?id=bubble">곡 정보 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <h2>노래방 수록곡</h2>
+  <table class="karaoke">
+    <thead><tr><th scope="col">곡</th><th scope="col">TJ</th><th scope="col">금영</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">만찬가(晩餐歌)</th><td>52788</td><td>57828</td></tr>
+        <tr><th scope="row">속이는 사랑(騙シ愛)</th><td>52922</td><td class="none">X</td></tr>
+        <tr><th scope="row">성명(声命)</th><td>52928</td><td class="none">X</td></tr>
+        <tr><th scope="row">코토노하(コトノハ)</th><td>52438</td><td class="none">X</td></tr>
+        <tr><th scope="row">벚꽃 너 나(サクラキミワタシ)</th><td>52530</td><td class="none">X</td></tr>
+        <tr><th scope="row">SOS</th><td>52670</td><td class="none">X</td></tr>
+        <tr><th scope="row">휴루리라팟파(ひゅるりらぱっぱ)</th><td>52699</td><td class="none">X</td></tr>
+    </tbody>
+  </table>
+</main>
+<script>/* sns-fallback: SVG 파일 이름이 조금 달라도 찾아보고, 없으면 이모지로 대체 */
+document.querySelectorAll('.sns img[data-try]').forEach(function(img){
+  var names=img.dataset.try.split(','),i=0;
+  img.addEventListener('error',function(){
+    i++;
+    if(i<names.length){img.src='images/'+names[i]+'.svg';}
+    else{img.replaceWith(document.createTextNode(img.dataset.emoji));}
+  });
+  if(img.complete&&img.naturalWidth===0){img.dispatchEvent(new Event('error'));}
+});
+</script>
+<footer>20230433 이진우 · 웹 프로그래밍 홈페이지 과제</footer>
+</body>
+</html>

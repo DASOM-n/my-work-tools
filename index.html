@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="tuki. 팬페이지 메인">
+<meta name="theme-color" content="#02040d">
+<link rel="icon" href="data:,">
+<title>tuki. 팬페이지</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="nav" aria-label="주 메뉴">
+  <a class="logo" href="index.html">tuki.</a>
+  <ul>
+    <li><a href="index.html" class="active" aria-current="page">메인</a></li>
+    <li><a href="profile.html">소개</a></li>
+    <li><a href="activity.html">활동</a></li>
+    <li><a href="guestbook.html">방명록</a></li>
+  </ul>
+</nav></header>
+<main>
+  <!-- [메인] 대표 사진: images/profile.png 가 있으면 자동으로 표시됨 -->
+  <div class="ph hero"><img src="images/profile.png" alt="tuki. 대표 사진" fetchpriority="high" onerror="this.remove()" decoding="async">메인 대표 사진 자리 (images/profile.png)</div>
+
+  <div class="hero-text">
+    <h1>tuki.</h1>
+  </div>
+
+  <!-- 메뉴: 클릭하면 해당 페이지로 이동 -->
+  <div class="menu">
+    <a href="profile.html">소개</a>
+    <a href="activity.html">활동</a>
+    <a href="guestbook.html">방명록</a>
+  </div>
+</main>
+
+</body>
+</html>
