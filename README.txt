@@ -40,4 +40,4 @@ withMUSIC.png   ← with MUSIC
 Venue101.png   ← Venue101 다큐
 
 [소개 링크 아이콘]
-youtube.svg / instargram.svg(또는 instagram.svg) / x.svg / tictoc.svg(또는 tiktok.svg)   ← 없으면 이모지로 표시
+youtube.svg / instargram.svg(또는 instagram.svg) / x.svg / tictoc.svg   ← 없으면 이모지로 표시
