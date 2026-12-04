@@ -1,5 +1,3 @@
-images 폴더에 넣을 사진 파일 이름 (data.js의 img 항목으로 바꿀 수 있어요)
-
 메인/프로필: profile.png
 
 만찬가.png   ← 만찬가
