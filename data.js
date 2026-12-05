@@ -14,16 +14,23 @@
 //  [events]   {id, kind, date, title, sub, img, desc[], comment[], schedule[]}
 //  [앨범]      albums 의 tracks 에 곡 id 를 넣으면 곡 페이지로 연결됨
 // ============================================================
+// window.TUKI_DATA : window(브라우저 전체를 나타내는 객체)에 TUKI_DATA라는 이름으로 데이터를 걸어 둔다.
+// app.js에서 window.TUKI_DATA 로 꺼내 쓴다. 그래서 HTML에서 data.js를 app.js보다 먼저 불러온다.
+// 구조: { songs: [곡들], albums: [앨범들], events: [콘서트·수상·출연], timeline: [표시 순서] }
 window.TUKI_DATA = {
+  // songs : 곡 목록 (배열 []). 곡 하나가 객체 { ... } 하나이고, 쉼표로 이어 붙인다.
   songs: [
+    // 곡 하나의 예시 (만찬가). id는 곡마다 겹치지 않아야 하고, song.html?id=bansanka 처럼 주소에서 곡을 찾는 열쇠가 된다.
     {
       id:'bansanka', ja:"晩餐歌", ko:"만찬가",
       label:"1st DIGITAL SINGLE", date:"23. 09. 13.", yt:"oZpYEEcvu5I",
+      // info : 곡 정보 문단들. 문자열을 배열에 나열하면 문단마다 <p>로 나온다.
       info:[
         "2023년 9월 13일 발표한 데뷔 싱글.",
         "2023년 9월 13일 히키가타리 영상을 공개 후 2023년 9월 29일에 음원 사이트에서 스트리밍을 시작했다.",
         "MV는 tuki.의 2번째 싱글 수록곡인 一輪花의 MV보다 늦은 2023년 12월 24일에 공개되었다. MV의 일러스트는 약속의 네버랜드의 작화로 유명한 데미즈 포스카가 맡았다."
       ],
+      // lyrics : 가사. 한 줄 = [일본어, 한국어 발음, 뜻] 순서의 배열. 이 순서는 app.js에서 고정해서 읽는다 (st[0], st[1], st[2]).
       lyrics:[
         ["君を泣かすから　だから一緒には居れないな", "키미오 나카스카라 다카라 잇쇼니와 이레나이나", "너를 울릴테니까 그러니까 함께는 있을 수 없나"],
         ["君を泣かすから　早く忘れて欲しいんだ", "키미오 나카스카라 하야쿠 와스레테 호시인다", "너를 울릴테니까 빨리 잊어주길 바래"],
@@ -517,6 +524,7 @@ window.TUKI_DATA = {
         ["咲かせ続けるよ", "사카세츠즈케루요", "계속해서 꽃피울게"]
       ]
     },
+    // 여기부터는 객체를 한 줄로 붙여 쓴 형식. 줄바꿈이 있든 없든 JS에서는 똑같은 객체다.
     { id:"junrenai", ja:"純恋愛のインゴット", ko:"순연애의 잉곳", label:"1st Album 「15」 수록곡", date:"25. 01. 08.", yt:"goCvO7uJhu8",
       info:["일본의 싱어송라이터 tuki.가 작사·작곡·노래하여 2025년 1월 8일에 발표한 곡, tuki.의 첫 앨범인 「15」를 통해 공개된 곡이다."],
       lyrics:[
@@ -763,6 +771,7 @@ window.TUKI_DATA = {
         "일본의 싱어송라이터 tuki.가 작사·작곡·노래하여 2025년 4월 14일에 발표된 곡이며, 9번째 싱글 앨범 수록곡이다.",
         "일본의 TBS 일요극장 드라마 캐스터의 주제곡으로 타이업 되었으며, tuki.의 첫 드라마 주제곡이다."
       ],
+      // comment : tuki. 코멘트. 있는 곡에만 곡 페이지에 코멘트 칸이 생긴다 (app.js의 if (s.comment && s.comment.length)).
       comment:[
         "사람은 비밀과 거짓말을 안고 사는 것이라고 생각합니다.",
         "때로는 그 거짓말의 배경에 사랑이 있기 때문에 사람과 사람이 함께 살기 어렵습니다.",
@@ -1320,6 +1329,7 @@ window.TUKI_DATA = {
       ] }
   ],
 
+  // albums : 앨범 목록. 각 앨범은 { id, title, label, date, intro, tracks, bonus }.
   albums: [
     {
       id:'15', title:'「15」', label:'1st Album', date:'25. 01. 08.',
@@ -1347,6 +1357,8 @@ window.TUKI_DATA = {
 
   // 활동 타임라인 (위 → 아래 순서). type: song | album
   /* 콘서트·수상·출연: 타임라인 오른쪽에 표시 (kind: concert | award | show) */
+  // events : 콘서트·수상·출연 목록. kind(concert / award / show)에 따라 태그 색이 달라진다.
+  // 선택 항목: sub(부제), img(사진 파일명), desc(설명 문단들), schedule(날짜/장소 목록), comment(접히는 코멘트).
   events:[
     {"id": "ev-radio-bz", "kind": "show", "date": "24. 04. 19.", "title": "버즈 리듬 02", "sub": "バズリズム02", "img": "버즈리듬02.png", "desc": ["tuki.의 생애 첫 지상파 TV 출연으로, 얼굴을 공개하지 않고 인터뷰 형식으로 등장"]},
     {"id": "ev-withmusic", "kind": "show", "date": "24. 04. 27.", "title": "with MUSIC", "img": "withMUSIC.png", "desc": ["〈만찬가(晩餐歌)〉와 신곡 소개 코너에 얼굴 없는 아티스트로 출연"]},
@@ -1360,6 +1372,8 @@ window.TUKI_DATA = {
     {"id": "ev-autumn", "kind": "concert", "date": "26. 10. 11.", "title": "tuki. 가을의 수학여행", "sub": "~천체관측~", "img": "가을의수학여행.png", "desc": ["tuki.의 첫 5개 도시 홀 투어 공연이다.", "이번 공연에서는 해외 거주자 전용 추첨도 있어서 일본 전화번호가 없는 외국인들도 추첨 신청할 수 있다."], "schedule": ["26. 10. 11. / 26. 10. 12. 도쿄·SGC홀 아리아케", "26. 11. 03. 미야기·센다이 선 플라자 홀", "26. 11. 22. 후쿠오카·후쿠오카시 시민 홀", "26. 11. 26. 오사카·나카노시마 페스티벌 홀", "26. 12. 02. 아이치·Niterra 일본특수도업 시민회관 포레스트 홀"]},
     {"id": "ev-dinner", "kind": "concert", "date": "26. 12. 20.", "title": "별이 내리는 만찬회", "sub": "(예정)", "img": "별이내리는만찬회.png", "desc": ["tuki.와 호시마치 스이세이의 일회성 공연 라이브이다."], "schedule": ["26. 12. 20. K-아레나 요코하마"]}
   ],
+  // timeline : 활동 페이지에 보일 순서. 위에서 아래로 시간순.
+  // type이 song/album이면 왼쪽, event면 오른쪽에 놓이고, id는 위의 songs/albums/events의 id와 짝이 맞아야 한다. 새 항목은 여기에도 추가해야 보인다!
   timeline:[
     {type:'song',id:'bansanka'},
     {type:'song',id:'ichirinka'},

@@ -22,7 +22,11 @@
 <main>
   <h1 class="page-title">소개</h1>
 
+  <!-- <h2> : 소제목 (h1 > h2 > h3 순서로 작아짐). 위 제목에 붙은 class="page-title"은 메인을 뺀 모든 페이지 제목의 이름표로,
+       CSS의 body:has(.page-title) 로 '이 클래스가 있는 페이지'만 따로 꾸밀 때도 쓴다. -->
   <h2>프로필</h2>
+  <!-- 프로필 덩어리: <section>(내용을 한 덩어리로 묶는 태그) 안에서 왼쪽 사진 + 오른쪽 정보 두 칸 (CSS grid로 나눔).
+       정보는 <dl>(설명 목록)로 썼다: <dt> = 항목 이름, <dd> = 그 값. '이름-값' 짝인 정보에 맞는 태그. -->
   <section class="profile">
     <div class="ph"><img src="images/profile.png" alt="tuki. 프로필 사진" onerror="this.remove()" decoding="async">프로필 사진 자리<br>(images/profile.png)</div>
     <dl class="info">
@@ -32,6 +36,9 @@
       <dt>소속사</dt><dd>1인 소속사 - 月面着陸計画(월면착륙계획)</dd>
       <dt>레이블</dt><dd>SME 레코드</dd>
       <dt>팬덤</dt><dd>月人 (츠킨츄)</dd>
+      <!-- SNS 링크: target="_blank"는 새 탭에서 열기, rel="noopener"는 새 탭이 원래 창을 건드리지 못하게 하는 보안 설정,
+           title은 마우스를 올리면 뜨는 말풍선, aria-label은 스크린리더용 이름 (아이콘만 있고 글자가 없어서 필요).
+           data-try / data-emoji 는 내가 정해서 HTML에 저장해 둔 값으로, 맨 아래 스크립트가 읽어서 쓴다. -->
       <dt>링크</dt><dd class="sns">
         <a href="https://www.youtube.com/@tuki.music_official" target="_blank" rel="noopener" title="유튜브" aria-label="유튜브"><img src="images/youtube.svg" alt="" width="24" height="24" data-try="youtube" data-emoji="▶️"></a>
         <a href="https://www.instagram.com/tuki.music.official" target="_blank" rel="noopener" title="인스타그램" aria-label="인스타그램"><img src="images/instargram.svg" alt="" width="24" height="24" data-try="instargram,instagram,insta" data-emoji="📷"></a>
@@ -43,6 +50,8 @@
 
   <h2>페이지 제작자 픽</h2>
   <!-- 곡 카드: images 폴더의 png(곡 이름.png)가 있으면 자동으로 표시됨 -->
+  <!-- 페이지 제작자 픽 덩어리: 곡 카드 4장. 카드에 마우스(또는 키보드 포커스, tabindex="0")를 올리면 CSS(.album:hover .tracks)가
+       안에 숨겨 둔 곡 정보(.tracks)를 보여 준다. '곡 정보' 링크의 ?id=bansanka 는 쿼리스트링: song.html 파일 하나로 여러 곡을 보여 주는 열쇠 (app.js가 읽음). -->
   <section class="albums">
     <div class="album" tabindex="0">
       <div class="ph"><img src="images/만찬가.png" alt="만찬가 커버" loading="lazy" onerror="this.remove()" decoding="async">만찬가 커버<br>(images/만찬가.png)</div>
@@ -87,6 +96,8 @@
   </section>
 
   <h2>노래방 수록곡</h2>
+  <!-- 노래방 번호 표 덩어리: <table> 안에 <thead>(머리) / <tbody>(본문), <tr> 행, <th> 제목 칸, <td> 내용 칸.
+       scope="col"은 '열 제목', scope="row"는 '행 제목'이라고 알려 주는 접근성 속성. 금영에 없는 곡은 class="none"을 붙여 회색 X로 보이게 한다. -->
   <table class="karaoke">
     <thead><tr><th scope="col">곡</th><th scope="col">TJ</th><th scope="col">금영</th></tr></thead>
     <tbody>
@@ -101,6 +112,8 @@
   </table>
 </main>
 <script>/* sns-fallback: SVG 파일 이름이 조금 달라도 찾아보고, 없으면 이모지로 대체 */
+// SNS 아이콘 대체 덩어리: SVG 파일을 못 불러오면 다른 이름 후보(data-try)로 차례로 다시 시도하고, 끝내 없으면 이모지(data-emoji)로 바꿔 준다.
+// 해당 img들을 querySelectorAll로 찾아 forEach로 하나씩 처리하고, 이미지 로드 실패('error' 이벤트) 때마다 다음 후보로 넘어간다.
 document.querySelectorAll('.sns img[data-try]').forEach(function(img){
   var names=img.dataset.try.split(','),i=0;
   img.addEventListener('error',function(){

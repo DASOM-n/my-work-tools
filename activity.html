@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 활동 페이지. 이 HTML은 거의 빈 틀이고, 실제 내용(타임라인)은 data.js의 데이터를 app.js가 읽어서 만들어 넣는다. -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -9,6 +10,7 @@
 <title>활동 | tuki.</title>
 <link rel="stylesheet" href="style.css">
 </head>
+<!-- data-page="activity" : 내가 정한 이름표. app.js가 document.body.dataset.page 로 읽어서 '어느 화면을 그릴지' 결정한다. -->
 <body data-page="activity">
 <header><nav class="nav" aria-label="주 메뉴">
   <a class="logo" href="index.html">tuki.</a>
@@ -21,11 +23,15 @@
 </nav></header>
 <main>
   <h1 class="page-title">활동</h1>
+  <!-- id="app" : JavaScript가 이 div 안에 타임라인을 만들어 넣는다. 처음엔 비어 있음. -->
   <div id="app">
+    <!-- <noscript> : JavaScript가 꺼져 있을 때만 보이는 안내 문구. (내용을 JS로 만들기 때문에 꼭 필요) -->
     <noscript><p class="empty">이 페이지는 JavaScript가 필요해요.</p></noscript>
   </div>
 </main>
 
+<!-- 스크립트 순서가 중요! data.js(데이터)를 먼저 불러오고, 그 다음 그 데이터를 쓰는 app.js를 불러와야 한다.
+     순서가 바뀌면 app.js가 데이터를 못 찾아서 오류가 난다. -->
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- 공통 설정 덩어리: viewport(모바일 화면에 맞추기), description(검색 결과에 나오는 설명), theme-color(모바일 주소창 색),
+     icon(탭 아이콘), link rel="stylesheet"(style.css 연결).
+     아이콘의 href="data:," 는 '빈 아이콘'이라는 뜻으로, 아이콘 파일이 없을 때 브라우저가 내는 오류를 막으려고 넣음. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="tuki. 팬페이지 메인">
 <meta name="theme-color" content="#02040d">
@@ -10,6 +13,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- 메뉴 덩어리 (모든 페이지에 똑같이 복사해 넣음). <nav>는 메뉴 영역이고 aria-label은 스크린리더용 이름.
+     <a href="파일">은 링크 태그, class="logo" 같은 class는 CSS에서 꾸미려고 붙인 이름표.
+     지금 보고 있는 페이지의 메뉴에만 class="active"를 붙여서 CSS(.nav a.active)로 강조한다. aria-current="page"는 스크린리더에게 '현재 위치'를 알려 주는 표시. -->
 <header><nav class="nav" aria-label="주 메뉴">
   <a class="logo" href="index.html">tuki.</a>
   <ul>
@@ -19,8 +25,12 @@
     <li><a href="guestbook.html">방명록</a></li>
   </ul>
 </nav></header>
+<!-- <main> : 이 페이지의 핵심 내용을 담는 영역 (한 페이지에 하나만 쓰는 게 규칙). 아래부터 본문 덩어리. -->
 <main>
   <!-- [메인] 대표 사진: images/profile.png 가 있으면 자동으로 표시됨 -->
+  <!-- 대표 사진 덩어리: ph = placeholder(자리표시자). <img>의 onerror="this.remove()" 는 사진을 못 불러오면 img를 지워서
+       점선 자리표시자와 안내 글만 남기는 장치. alt는 사진 설명(접근성), fetchpriority="high"는 먼저 불러오라는 힌트,
+       decoding="async"는 그림 해석을 따로 처리해서 화면이 덜 멈추게 하는 설정. -->
   <div class="ph hero"><img src="images/profile.png" alt="tuki. 대표 사진" fetchpriority="high" onerror="this.remove()" decoding="async">메인 대표 사진 자리 (images/profile.png)</div>
 
   <div class="hero-text">
@@ -28,6 +38,7 @@
   </div>
 
   <!-- 메뉴: 클릭하면 해당 페이지로 이동 -->
+  <!-- 이동 버튼 덩어리: 버튼처럼 보이지만 사실은 그냥 링크(<a>)이고, CSS(.menu a)가 큰 버튼 모양으로 꾸며 준다. -->
   <div class="menu">
     <a href="profile.html">소개</a>
     <a href="activity.html">활동</a>
